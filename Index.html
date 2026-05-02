@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stroke Risk Multi-Algorithm Suite</title>
+    <link rel="stylesheet" href="app.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Stroke Prediction & Reasoning Model</h1>
+            <p>Clinical Decision Support System (Educational Simulation)</p>
+        </header>
+
+        <section class="form-section">
+            <div class="grid">
+                <!-- Basic Demographics -->
+                <div class="card">
+                    <h3>Patient Demographics</h3>
+                    <label>Age: <input type="number" id="age" value="65"></label>
+                    <label>Sex: 
+                        <select id="sex">
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                        </select>
+                    </label>
+                    <label>Systolic BP (mmHg): <input type="number" id="sbp" value="140"></label>
+                    <label>Diastolic BP (mmHg): <input type="number" id="dbp" value="90"></label>
+                </div>
+
+                <!-- Medical History -->
+                <div class="card">
+                    <h3>Medical History</h3>
+                    <label><input type="checkbox" id="chf"> Congestive Heart Failure</label>
+                    <label><input type="checkbox" id="hypertension"> Hypertension History</label>
+                    <label><input type="checkbox" id="diabetes"> Diabetes Mellitus</label>
+                    <label><input type="checkbox" id="af"> Atrial Fibrillation</label>
+                    <label><input type="checkbox" id="priorStroke"> Prior Stroke/TIA</label>
+                </div>
+
+                <!-- Specific Indicators -->
+                <div class="card">
+                    <h3>Clinical Indicators</h3>
+                    <label><input type="checkbox" id="smoker"> Current Smoker</label>
+                    <label><input type="checkbox" id="pad"> Peripheral Artery Disease</label>
+                    <label><input type="checkbox" id="weakness"> Unilateral Weakness</label>
+                    <label>TIA Duration (min): <input type="number" id="duration" value="0"></label>
+                </div>
+            </div>
+
+            <button id="analyzeBtn" onclick="runModel()">Run Prediction Model</button>
+        </section>
+
+        <section id="resultsSection" class="results-hidden">
+            <div class="score-grid">
+                <div class="score-box"><h4>CHA₂DS₂-VASc</h4><p id="res-cha"></p></div>
+                <div class="score-box"><h4>ABCD²</h4><p id="res-abcd"></p></div>
+                <div class="score-box"><h4>Essen Score</h4><p id="res-essen"></p></div>
+                <div class="score-box"><h4>Composite</h4><p id="res-comp"></p></div>
+            </div>
+            
+            <div class="ai-report">
+                <h3>Clinical Reasoning (AI Analysis)</h3>
+                <div id="ai-content">Awaiting analysis...</div>
+            </div>
+        </section>
+    </div>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="src.js"></script>
+</body>
+</html>
